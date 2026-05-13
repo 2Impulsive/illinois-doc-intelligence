@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+.venv/
+
+# Downloaded PDFs (large binary files — don't commit)
+data/pdfs/
+
+# HuggingFace model cache
+.cache/
+
+# Streamlit
+.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+fix.py
+*.tmp

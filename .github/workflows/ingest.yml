@@ -1,0 +1,81 @@
+name: Illinois Gov Document Ingest
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"   # Every Monday at 8am UTC
+  workflow_dispatch:        # Allow manual trigger from GitHub UI
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          pip install requests beautifulsoup4 pdfplumber pyyaml \
+                      fastembed qdrant-client anthropic
+
+      - name: Run scraper
+        run: python scraper/scraper.py
+
+      - name: Run embedder
+        run: python pipeline/embedder.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Check for new documents
+        id: check_new
+        run: |
+          python - << 'EOF'
+          import sqlite3, os
+          conn = sqlite3.connect("data/documents.db")
+          count = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
+          print(f"Total documents in corpus: {count}")
+
+          # Check if anything changed vs last run
+          # We track this via git diff on the db
+          conn.close()
+          EOF
+
+      - name: Commit updated data
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Stage database and qdrant store
+          git add data/documents.db data/qdrant/
+
+          # Only commit if there are actual changes
+          if git diff --staged --quiet; then
+            echo "No new documents found — nothing to commit"
+          else
+            TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
+            DOC_COUNT=$(python -c "import sqlite3; c=sqlite3.connect('data/documents.db'); print(c.execute('SELECT COUNT(*) FROM documents').fetchone()[0])")
+            git commit -m "ingest: ${DOC_COUNT} docs in corpus [${TIMESTAMP}]"
+            git push
+          fi
+
+      - name: Summary
+        run: |
+          python - << 'EOF'
+          import sqlite3
+          conn = sqlite3.connect("data/documents.db")
+          print("\n=== Corpus Summary ===")
+          rows = conn.execute(
+              "SELECT agency, COUNT(*) as n FROM documents GROUP BY agency ORDER BY n DESC"
+          ).fetchall()
+          for agency, n in rows:
+              print(f"  {agency:<30} {n} docs")
+          total = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
+          print(f"\n  Total: {total} documents")
+          conn.close()
+          EOF

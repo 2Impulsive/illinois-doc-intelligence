@@ -1,0 +1,124 @@
+sites:
+  # ✅ Static HTML - PDFs linked directly
+  - id: il_auditor
+    name: Illinois Auditor General
+    url: https://www.auditor.illinois.gov/
+    agency: Auditor General
+    tags: [audit, compliance, financial]
+
+  # ✅ Static HTML - corrected URL (old path 404'd)
+  - id: il_comptroller
+    name: Illinois Comptroller
+    url: https://illinoiscomptroller.gov/financial-reports-data/find-a-report/
+    agency: Comptroller
+    tags: [financial, budget, ACFR]
+
+  # ✅ Static HTML - CGFA PDFs stored at /Upload/, index at Resource.aspx
+  - id: il_cgfa
+    name: Commission on Government Forecasting and Accountability
+    url: https://cgfa.ilga.gov/Resource.aspx?id=2
+    agency: CGFA
+    tags: [budget, forecast, revenue]
+
+  # ✅ Hardcoded - OEIG site uses JS rendering, PDFs follow known URL pattern
+  - id: il_oeig
+    name: Office of Executive Inspector General
+    url: https://oeig.illinois.gov/publications/annual-reports.html
+    agency: OEIG
+    tags: [inspector general, ethics, investigations]
+    handler: hardcoded
+    pdf_urls:
+      - url: https://oeig.illinois.gov/content/dam/soi/en/web/oeig/documents/OEIG_FY_2025_Annual_Report.pdf
+        title: OEIG FY2025 Annual Report
+      - url: https://oeig.illinois.gov/content/dam/soi/en/web/oeig/hem/documents/OEIG_FY_2024_Annual_Report.pdf
+        title: OEIG FY2024 Annual Report
+      - url: https://oeig.illinois.gov/content/dam/soi/en/web/oeig/documents/OEIG_FY_2023_Annual_Report.pdf
+        title: OEIG FY2023 Annual Report
+
+  # ✅ Static HTML - to be verified
+  - id: il_treasurer
+    name: Illinois Treasurer
+    url: https://illinoistreasurer.gov/Financial_Reports
+    agency: Treasurer
+    tags: [financial, investments, reports]
+
+  # ✅ Static HTML - PDFs linked directly on publications page
+  - id: chicago_ig
+    name: City of Chicago Inspector General
+    url: https://igchicago.org/publications/
+    agency: Chicago IG
+    tags: [inspector general, chicago, audit]
+
+  # ⚠️  BGA publishes articles not PDFs - may return 0
+  - id: il_bga
+    name: Better Government Association Illinois
+    url: https://www.bettergov.org/reports/
+    agency: BGA
+    tags: [watchdog, investigative, transparency]
+
+  # ✅ RSS/JSON API feed
+  - id: civic_fed
+    name: Civic Federation Illinois
+    url: https://www.civicfed.org/api/v1/json/all/research
+    agency: Civic Federation
+    tags: [budget, fiscal, analysis]
+    handler: rss
+
+  # ✅ Hardcoded - LAC site uses frames, PDFs follow known URL pattern
+  - id: il_lac
+    name: Illinois Legislative Audit Commission
+    url: https://lac.ilga.gov/
+    agency: LAC
+    tags: [audit, legislative, compliance]
+    handler: hardcoded
+    pdf_urls:
+      - url: https://lac.ilga.gov/Commission/LAC/Annual2024.pdf
+        title: LAC 2024 Annual Report
+      - url: https://lac.ilga.gov/Commission/LAC/Annual2023.pdf
+        title: LAC 2023 Annual Report
+      - url: https://lac.ilga.gov/Commission/LAC/Recordings/10-28-2025-Legislative-Audit-Commission-Meeting-Part-1.pdf
+        title: LAC Meeting Transcript October 28 2025
+      - url: https://lac.ilga.gov/Commission/LAC/Reviews/IDPH%20FY22-23%20Compliance%20Rev.pdf
+        title: LAC Review - Dept of Public Health FY22-23
+      - url: https://lac.ilga.gov/Commission/LAC/Reviews/DHS22-23-Compliance%20Rev.pdf
+        title: LAC Review - Dept of Human Services FY22-23
+
+  # ✅ Static HTML - to be verified
+  - id: il_supreme_court
+    name: Illinois Supreme Court
+    url: https://www.illinoiscourts.gov/supreme-court/reports-and-statistics/
+    agency: Supreme Court
+    tags: [courts, judicial, reports]
+
+  # ✅ Hardcoded - EEC reports use JS rendering but PDFs follow date-based naming pattern
+  #    Add new reports here as they are published (check eec.illinois.gov monthly)
+  - id: il_eec
+    name: Executive Ethics Commission - OEIG Investigative Reports
+    url: https://eec.illinois.gov/publications/eig-summary-reports.html
+    agency: OEIG / EEC
+    tags: [inspector general, ethics, investigations, misconduct]
+    handler: hardcoded
+    pdf_urls:
+      - url: https://eec.illinois.gov/content/dam/soi/en/web/eec/eig-summary-reports/2025-12-04-triplett-24-02634-summary-report-redacted-final-for-december-meeting-materials-to-be-published.pdf
+        title: OEIG Investigation 24-02634 - Triplett (DHS PPP Fraud)
+      - url: https://eec.illinois.gov/content/dam/soi/en/web/eec/eig-summary-reports/2025-05-28---davis---23-00070---summary-report---final-for-august-meeting-materials---to-be-published.pdf
+        title: OEIG Investigation 23-00070 - Davis (DHS PPP Fraud)
+      - url: https://eec.illinois.gov/content/dam/soi/en/web/eec/eig-summary-reports/2025-04-04-sarabia-24-0040-summary-report-redacted-final-for-april-meeting-materials-to-be-published.pdf
+        title: OEIG Investigation 24-0040 - Sarabia (Secretary of State)
+      - url: https://eec.illinois.gov/content/dam/soi/en/web/eec/eig-summary-reports/2025-03-13-white-j-23-02111-summary-report-redacted-final-for-march-meeting-materials-to-be-published.pdf
+        title: OEIG Investigation 23-02111 - White (IDOC PPP Fraud)
+
+  # ✅ Hardcoded - OEIG HEM quarterly reports follow known URL pattern
+  - id: il_oeig_hem
+    name: OEIG Hiring & Employment Monitoring Reports
+    url: https://oeig.illinois.gov/publications/hem-reports.html
+    agency: OEIG
+    tags: [hiring, employment, monitoring, inspector general]
+    handler: hardcoded
+    pdf_urls:
+      - url: https://oeig.illinois.gov/content/dam/soi/en/web/oeig/hem/documents/HEM%20Report%20-%20Second%20Quarter%202025.pdf
+        title: OEIG HEM Report Q2 2025
+      - url: https://oeig.illinois.gov/content/dam/soi/en/web/oeig/hem/documents/HEM%20Report%20-%20First%20Quarter%202025.pdf
+        title: OEIG HEM Report Q1 2025
+      - url: https://oeig.illinois.gov/content/dam/soi/en/web/oeig/hem/documents/OEIG_FY_2024_Annual_Report.pdf
+        title: OEIG HEM FY2024 Annual Report
